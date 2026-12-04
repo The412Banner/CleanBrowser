@@ -12,6 +12,7 @@ Newest first.
 - Known limit (Android docs, privileged-apps page): a browser making passkey calls for other sites must be approved by the credential provider; Google Password Manager needs a Google approval form. Clean Browser is signed with the public testkey and not approved, so passkeys stored in Google Password Manager may be refused. Other providers keep their own lists. To be measured on device, not assumed.
 - CI 47367786346 GREEN (headSha b387a886; unit tests, no tracking deps, testkey v1+v2+v3). APK CleanBrowser-0.2.0-b387a886.apk 14,700,513 B, sha256 c9d650c0023e7182ecfc7a64ccf7e81d3e12a7091e4730c50cb4639e401bba7f; dex has setWebauthnSupport + "Passkeys", manifest has SET_ORIGIN.
 - Staged Red Magic 12 Pro /sdcard/Download/CleanBrowser-passkeys-b387a886.apk (sha same on device). Phone: Clean Browser 0.2.0, Android 17 (SDK 37), WebView 158.0.8127.92, autofill = Google. Install = waiting for the user's yes.
+- 11:06:17 EST INSTALLED on the Red Magic (user yes; adb streamed install Success; installed base.apk sha256 c9d650c0 = staged; CREDENTIAL_MANAGER_SET_ORIGIN granted=true). Next: start-up check (launch + crash buffer), then the user's GitHub passkey try.
 - Resume: after yes -> install over 0.2.0 (same testkey, data kept), check installed hash + crash buffer; user tries GitHub passkey sign-in (github.com/login -> "Sign in with a passkey"); read logcat for the WebView/GMS result. Merge/release = user word.
 
 ## 2026-11-23 — v0.2.0 RELEASED (Latest; tag -> 5570d9f2)
