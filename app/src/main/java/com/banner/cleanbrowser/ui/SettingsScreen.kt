@@ -192,6 +192,7 @@ private fun PrivacyPage() {
         set { it.copy(webrtcBlock = v) }
     }
     PasswordsRow()
+    SwitchRow("Passkeys", s.passkeys) { v -> set { it.copy(passkeys = v) } }
     SwitchRow("Clear data on quit", s.clearOnExit) { v -> set { it.copy(clearOnExit = v) } }
     if (s.clearOnExit) {
         SwitchRow("History", s.clearHistory) { v -> set { it.copy(clearHistory = v) } }

@@ -155,6 +155,11 @@ object Engine {
         if (p.noSpeculative && WebViewFeature.isFeatureSupported(WebViewFeature.SPECULATIVE_LOADING)) {
             runCatching { WebSettingsCompat.setSpeculativeLoadingStatus(s, WebSettingsCompat.SPECULATIVE_LOADING_DISABLED) }
         }
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_AUTHENTICATION)) {
+            val level = if (p.passkeys) WebSettingsCompat.WEB_AUTHENTICATION_SUPPORT_FOR_BROWSER
+                else WebSettingsCompat.WEB_AUTHENTICATION_SUPPORT_NONE
+            runCatching { if (WebSettingsCompat.getWebAuthenticationSupport(s) != level) WebSettingsCompat.setWebAuthenticationSupport(s, level) }
+        }
         if (p.noAttribution && WebViewFeature.isFeatureSupported(WebViewFeature.ATTRIBUTION_REGISTRATION_BEHAVIOR)) {
             runCatching { WebSettingsCompat.setAttributionRegistrationBehavior(s, WebSettingsCompat.ATTRIBUTION_BEHAVIOR_DISABLED) }
         }

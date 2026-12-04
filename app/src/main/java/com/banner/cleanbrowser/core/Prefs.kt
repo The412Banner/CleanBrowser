@@ -53,6 +53,7 @@ data class Settings(
     val cookies: Boolean = true,
     val thirdPartyCookies: Boolean = false,
     val safeBrowsing: Boolean = false,
+    val passkeys: Boolean = true,
     val gpc: Boolean = true,
     val blockPopups: Boolean = true,
     val blockAutoplay: Boolean = true,
@@ -198,6 +199,7 @@ class Prefs(context: Context) {
                 cookies = getBoolean("cookies", d.cookies),
                 thirdPartyCookies = getBoolean("thirdPartyCookies", d.thirdPartyCookies),
                 safeBrowsing = getBoolean("safeBrowsing", d.safeBrowsing),
+                passkeys = getBoolean("passkeys", d.passkeys),
                 gpc = getBoolean("gpc", d.gpc),
                 blockPopups = getBoolean("blockPopups", d.blockPopups),
                 blockAutoplay = getBoolean("blockAutoplay", d.blockAutoplay),
@@ -307,6 +309,7 @@ class Prefs(context: Context) {
             putBoolean("cookies", s.cookies)
             putBoolean("thirdPartyCookies", s.thirdPartyCookies)
             putBoolean("safeBrowsing", s.safeBrowsing)
+            putBoolean("passkeys", s.passkeys)
             putBoolean("gpc", s.gpc)
             putBoolean("blockPopups", s.blockPopups)
             putBoolean("blockAutoplay", s.blockAutoplay)
